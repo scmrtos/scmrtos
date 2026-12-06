@@ -278,12 +278,6 @@ public:
 //--------------------------------------------------------------------
 INLINE void system_timer_isr()
 {
-    OS::TISRW ISR;
-
-#if scmRTOS_SYSTIMER_NEST_INTS_ENABLE == 0
-    DISABLE_NESTED_INTERRUPTS();
-#endif
-
 #if scmRTOS_SYSTIMER_HOOK_ENABLE == 1
     system_timer_user_hook();
 #endif
