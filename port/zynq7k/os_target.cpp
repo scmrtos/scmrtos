@@ -91,23 +91,22 @@ void OS::TBaseProcess::init_stack_frame( stack_item_t * Stack
 
 } // namespace OS
 //------------------------------------------------------------------------------
-extern "C"
+extern "C" bool irq_handler()
 {
-
-bool irq_handler()
-{
-    const uint32_t INT_ID = rpa(GIC_ICCIAR);
-    if (INT_ID < PS7_MAX_IRQ_ID)
     {
-        (*ps7_handlers[INT_ID])();
+        OS::TISRW isr;
 
+        const uint32_t INT_ID = rpa(GIC_ICCIAR);
+        if (INT_ID < PS7_MAX_IRQ_ID)
+        {
+            (*ps7_handlers[INT_ID])();
+
+        }
+        wpa(GIC_ICCEOIR, INT_ID);
     }
-    wpa(GIC_ICCEOIR, INT_ID);
 
-    OS::TISRW isr;
-    return isr.context_switch_pending();
+    return OS::TISRW::context_switch_pending();
+
 }
-
-}  // extern "C"
 //------------------------------------------------------------------------------
 
