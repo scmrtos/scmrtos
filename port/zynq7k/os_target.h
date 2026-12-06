@@ -249,10 +249,14 @@ namespace OS
 class TISRW
 {
 public:
-    bool context_switch_pending() { return Kernel.update_sched_prio(); }
+    INLINE TISRW()  { ++Kernel.ISR_NestCount; }
+    INLINE ~TISRW() { --Kernel.ISR_NestCount; }
 
+    INLINE static bool context_switch_pending()
+    {
+        return (Kernel.ISR_NestCount == 0) && Kernel.update_sched_prio();
+    }
 };
-
 //------------------------------------------------------------------------------
 //
 //    No software interrupt stack switching provided,
@@ -274,12 +278,6 @@ public:
 //--------------------------------------------------------------------
 INLINE void system_timer_isr()
 {
-    OS::TISRW ISR;
-
-#if scmRTOS_SYSTIMER_NEST_INTS_ENABLE == 0
-    DISABLE_NESTED_INTERRUPTS();
-#endif
-
 #if scmRTOS_SYSTIMER_HOOK_ENABLE == 1
     system_timer_user_hook();
 #endif
