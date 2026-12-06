@@ -75,9 +75,10 @@ void OS::TBaseProcess::init_stack_frame( stack_item_t * Stack
     *(--StackPointer) = 0x12345678;                                // r0
 
 #if FPU_ENABLE
-    *(--StackPointer) = 0;                                         // fpcsr initial value
-    const size_t FPU_CONTEXT_SIZE = 32*2 + 1;                      // 32 64-bit registers + 1 dummy pop for SP alignment
-    StackPointer -= FPU_CONTEXT_SIZE ;                             // 1 32-bit FPU status register (fpcsr)
+    *(--StackPointer) = 0;                                         // dummy for 8-byte SP alignment (r2)
+    *(--StackPointer) = 0;                                         // fpscr initial value (r1)
+    const size_t FPU_CONTEXT_SIZE = 32 * 2;                        // 32 64-bit registers (d0-d31)
+    StackPointer -= FPU_CONTEXT_SIZE;
 #endif
 
 #if scmRTOS_DEBUG_ENABLE == 1
