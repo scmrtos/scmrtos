@@ -190,7 +190,7 @@ namespace OS
          * non-empty one means a process created outside launch(); stops in an
          * endless loop at the offending priority (inspect 'pr', ProcessTable[]).
          */
-        inline void launch_precheck()
+        INLINE void launch_precheck()
         {
             for (int pr = 0; pr < static_cast<int>(PROCESS_COUNT); ++pr)
             {
