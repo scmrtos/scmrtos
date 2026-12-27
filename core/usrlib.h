@@ -156,12 +156,12 @@ void usr::ring_buffer<T, Size, S>::read(T* data, const S cnt)
 template<typename T, uint16_t Size, typename S>
 T& usr::ring_buffer<T, Size, S>::operator[](const S index)
 {
-    S x = First + index;
+    const S tail = static_cast<S>(Size - First);
 
-    if(x < Size)
-        return Buf[x];
+    if(index < tail)
+        return Buf[First + index];
     else
-        return Buf[x - Size];
+        return Buf[index - tail];
 }
 
 //------------------------------------------------------------------------------
