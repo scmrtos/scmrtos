@@ -205,7 +205,7 @@ extern "C" NORETURN void os_start(stack_item_t *sp)
         "    BX      R4                        \n" // Jump to process exec() function
         : [stack]"+r" (sp)  // output
         :                   // no input
-        : "r0", "r1", "r4"  // clobbers
+        : "r0", "r1", "r4", "memory"  // clobbers
     );
 
    while(1); // suppress compiler warning "'noreturn' func does return"

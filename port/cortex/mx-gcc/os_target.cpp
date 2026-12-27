@@ -272,7 +272,7 @@ extern "C" NORETURN void os_start(stack_item_t *sp)
         "   .ltorg                             \n" // To prevent assembler error "offset out of range" with LTO enabled
     	: [stack]"+r" (sp)  // output
         :                   // no input
-        : "r0", "r1", "r4"  // clobbers
+        : "r0", "r1", "r4", "memory"  // clobbers
     );
 
     __builtin_unreachable(); // suppress compiler warning "'noreturn' func does return"
