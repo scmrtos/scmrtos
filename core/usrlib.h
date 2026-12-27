@@ -72,6 +72,9 @@ namespace usr
     template<typename T, uint16_t Size, typename S = uint8_t>
     class ring_buffer
     {
+        static_assert(Size <= static_cast<S>(~static_cast<S>(0)),
+                      "usr::ring_buffer: Size does not fit into the index type S, use a wider S (e.g. uint16_t)");
+
     public:
         ring_buffer() : Count(0), First(0), Last(0) { }
 
