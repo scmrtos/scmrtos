@@ -102,7 +102,7 @@ void TProfiler<sum_shift_bits>::process_data()
     const uint32_t K = 10000;
     for(uint_fast8_t i = 0; i < OS::PROCESS_COUNT; ++i)
     {
-        Result[i] = Sum ? (CounterCache[i] >> sum_shift_bits) * K / Sum : 0;
+        Result[i] = Sum ? static_cast<uint64_t>(CounterCache[i] >> sum_shift_bits) * K / Sum : 0;
     }
 }
 //------------------------------------------------------------------------------
