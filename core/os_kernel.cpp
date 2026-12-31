@@ -46,7 +46,7 @@ using namespace OS;
 OS::TKernel OS::Kernel;
 
 #if scmRTOS_SUSPENDED_PROCESS_ENABLE != 0
-OS::TProcessMap OS::TBaseProcess::SuspendedProcessMap = (1ul << (PROCESS_COUNT)) - 1;
+OS::TProcessMap OS::TBaseProcess::SuspendedProcessMap = (1ul << (PROCESS_COUNT - 1) << 1) - 1;  // two shifts: << PROCESS_COUNT is UB when it reaches the type width
 #endif
 
 TBaseProcess * TKernel::ProcessTable[scmRTOS_PROCESS_COUNT + 1];

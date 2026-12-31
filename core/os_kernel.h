@@ -141,7 +141,7 @@ namespace OS
     //
     public:
     INLINE TKernel() : CurProcPriority( MAX_PROCESS_COUNT )           // 'MAX_PROCESS_COUNT' means that OS not run yet
-                     , ReadyProcessMap( (1ul << (PROCESS_COUNT)) - 1) // set all processes ready
+                     , ReadyProcessMap( (1ul << (PROCESS_COUNT - 1) << 1) - 1) // set all processes ready; two shifts: << PROCESS_COUNT is UB when it reaches the type width
                      , ISR_NestCount(0)
     {
     }
