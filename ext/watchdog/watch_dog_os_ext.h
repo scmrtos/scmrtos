@@ -82,7 +82,7 @@ namespace OS {
             const TProcessMap tag = get_prio_tag(cur_proc_priority());
             if (item.p == nullptr || m_asleep & tag) { // if call asleep() twice
                 wdg_force_reboot_user_hook(static_cast<TPriority>(cur_proc_priority()));
-                while (1);
+                while (1) { DUMMY_INSTR(); }
             }
             m_asleep |= tag;
         }
@@ -96,7 +96,7 @@ namespace OS {
             TItem &item = get_current_proc_item();
             if (item.p == nullptr) {
                 wdg_force_reboot_user_hook(static_cast<TPriority>(cur_proc_priority()));
-                while (1);
+                while (1) { DUMMY_INSTR(); }
             }
             const TProcessMap tag = get_prio_tag(cur_proc_priority());
             if (m_asleep & tag) { // if call after asleep()
@@ -117,7 +117,7 @@ namespace OS {
                     ( it.timeout > it.initialTimeout )) { // timeout can't be grater than its initial value
                     TCritSect cs;
                     wdg_force_reboot_user_hook(it.p->priority());
-                    while (1);
+                    while (1) { DUMMY_INSTR(); }
                 }
                 const TProcessMap tag = get_prio_tag(it.p->priority());
                 if (m_asleep & tag) // task is in asleep mode, it can be there forever((
@@ -125,7 +125,7 @@ namespace OS {
                 if (--it.timeout == 0) {
                     TCritSect cs;
                     wdg_force_reboot_user_hook(it.p->priority());
-                    while (1);
+                    while (1) { DUMMY_INSTR(); }
                 }
             }
             wdg_feed_user_hook();

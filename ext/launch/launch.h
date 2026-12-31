@@ -114,7 +114,7 @@ namespace OS
             OS_PROCESS static void exec()
             {
                 static_cast<func_process*>(const_cast<TBaseProcess*>(get_proc(pr)))->body();
-                for (;;);   // the body must never return
+                for (;;) { DUMMY_INSTR(); }   // the body must never return
             }
 
             F            body;
@@ -197,7 +197,7 @@ namespace OS
                 if (pr == static_cast<int>(prIDLE))
                     continue;
                 if (get_proc(static_cast<uint_fast8_t>(pr)))
-                    for (;;);   // process created in a bypass of launch()
+                    for (;;) { DUMMY_INSTR(); }   // process created in a bypass of launch()
             }
         }
     #endif
@@ -285,7 +285,7 @@ namespace OS
         const TBaseProcess* p = get_proc(static_cast<uint_fast8_t>(pr));
     #if scmRTOS_DEBUG_ENABLE == 1
         if (!p)
-            for (;;);   // no process registered at this priority
+            for (;;) { DUMMY_INSTR(); }   // no process registered at this priority
     #endif
         return const_cast<TBaseProcess&>(*p);
     }
