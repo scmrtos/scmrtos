@@ -132,6 +132,7 @@ void OS::TMutex::lock()
     {
         // mutex already locked by another process, suspend current process
         suspend(ProcessMap);
+        is_waked_up(ProcessMap);  // drop our tag from the wait map if waked up by force_wake_up()
     }
     ValueTag = cur_proc_prio_tag();                     // mutex has been successfully locked
 }

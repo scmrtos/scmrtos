@@ -382,6 +382,7 @@ void OS::channel<T, Size, S>::push(const T& item)
     {
         // channel is full, suspend current process until data removed
         suspend(ProducersProcessMap);
+        is_waked_up(ProducersProcessMap);  // drop our tag from the wait map if waked up by force_wake_up()
     }
 
     pool.push_back(item);
@@ -397,6 +398,7 @@ void OS::channel<T, Size, S>::push_front(const T& item)
     {
         // channel is full, suspend current process until data removed
         suspend(ProducersProcessMap);
+        is_waked_up(ProducersProcessMap);  // drop our tag from the wait map if waked up by force_wake_up()
     }
 
     pool.push_front(item);
@@ -539,6 +541,7 @@ void OS::channel<T, Size, S>::write(const T* data, const S count)
     {
         // channel does not have enough space, suspend current process until data removed
         suspend(ProducersProcessMap);
+        is_waked_up(ProducersProcessMap);  // drop our tag from the wait map if waked up by force_wake_up()
     }
 
     pool.write(data, count);

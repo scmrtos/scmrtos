@@ -63,7 +63,10 @@ void TRecursiveMutex::lock()
     else
     {
         while ( ValueTag )
+        {
             suspend(ProcessMap);
+            is_waked_up(ProcessMap);  // drop our tag from the wait map if waked up by force_wake_up()
+        }
         ValueTag = cur_proc_prio_tag();
         NestCount = 1;
     }
