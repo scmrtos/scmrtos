@@ -70,12 +70,18 @@ public:
 
     void register_process(const OS::TBaseProcess &proc, timeout_t tslot = 1)
     {
+        if(reg_idx == proc_count)
+            return;
         table[reg_idx].p = &proc;
         table[reg_idx].t = tslot;
         timers[reg_idx]  = tslot;
         if(reg_idx++)
         {
             set_process_unready( proc.priority() );
+        }
+        else
+        {
+            put_off[0] = false;      // the first process starts running
         }
     }
 
