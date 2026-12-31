@@ -89,7 +89,7 @@ PendSV_Handler:
     STMIA   R1!, {R4-R7}        // Save high portion of remaining registers (r8-11) on process stack
 
 // At this point, entire context of process has been saved
-    PUSH    {LR}                // we must save LR (exc_return value) until exception return
+    PUSH    {R0, LR}            // save LR (exc_return value) until exception return; R0 is pushed as well to keep the stack 8-byte aligned
     LDR     R1, =os_context_switch_hook   // call os_context_switch_hook();
     BLX     R1
 
@@ -104,7 +104,7 @@ PendSV_Handler:
     SUBS    R0, #32            // Adjust R0 to point to low registers
     LDMIA   R0!, {R4-R7}       // Restore r4-7
     CPSIE   I
-    POP     {PC}               // Return to saved exc_return. Exception return will restore remaining context
+    POP     {R0, PC}           // Return to saved exc_return. Exception return will restore remaining context
 
 
 #elif (defined __SOFTFP__)
@@ -114,7 +114,7 @@ PendSV_Handler:
     STMDB   R0!, {R4-R11}      // Save remaining regs r4-11 on process stack
 
 // At this point, entire context of process has been saved
-    PUSH    {LR}               // we must save LR (exc_return value) until exception return
+    PUSH    {R0, LR}           // save LR (exc_return value) until exception return; R0 is pushed as well to keep the stack 8-byte aligned
     LDR     R1, =os_context_switch_hook     // call os_context_switch_hook();
     BLX     R1
 
@@ -122,7 +122,7 @@ PendSV_Handler:
     LDMIA   R0!, {R4-R11}      // Restore r4-11 from new process stack
     MSR     PSP, R0            // Load PSP with new process SP
     CPSIE   I
-    POP     {PC}               // Return to saved exc_return. Exception return will restore remaining context
+    POP     {R0, PC}           // Return to saved exc_return. Exception return will restore remaining context
 
 
 #else

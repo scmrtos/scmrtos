@@ -109,7 +109,7 @@ PendSV_Handler
     STMDB R0!, {R4-R11}       // Save remaining regs r4-11 on process stack
     
     // At this point, entire context of process has been saved                                                            
-    PUSH    {LR}                           // Save LR exc_return value
+    PUSH    {R0, LR}                       // save LR exc_return value; R0 is pushed as well to keep the stack 8-byte aligned
     
 #if USE_NEAR_CALL == 0
     LDR     R1, =os_context_switch_hook    // os_context_switch_hook();
@@ -122,7 +122,7 @@ PendSV_Handler
     LDMIA R0!, {R4-R11}       // Restore r4-11 from new process stack
     MSR     PSP, R0           // Load PSP with new process SP
     CPSIE   I
-    POP     {PC}              // Return to saved exc_return. Exception return will restore remaining context
+    POP     {R0, PC}          // Return to saved exc_return. Exception return will restore remaining context
     
 //-----------------------------------------------------------------------------
 // Perform systick timer initialization.
