@@ -70,7 +70,9 @@ class TConditionVariable {
 - `wait_for(mx, pred, timeout)` - the same with an absolute deadline in
   kernel ticks: spurious wakeups do not extend the wait (the remaining
   time is recomputed), accuracy is 1 tick. Returns `true` when `pred()`
-  became true.
+  became true. Note: unlike `wait()`, `timeout == 0` here means not
+  "forever" but "do not wait": `pred()` is checked once and the result
+  is returned immediately.
 - `notify_one()`/`notify_all()` may be called without holding the mutex.
 - Blocking `wait()` calls - from processes only; from ISRs use the
   `*_isr()` versions inside an `OS::TISRW` wrapper.

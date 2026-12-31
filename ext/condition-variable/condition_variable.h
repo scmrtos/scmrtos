@@ -114,14 +114,22 @@ protected:
 
 inline bool TConditionVariable::wait(TMutex& mx, timeout_t timeout)
 {
-    // Outer critical section makes "release mutex + suspend" atomic:
-    // without it, notify_one() could arrive between unlock() and suspend(),
-    // find no waiters and be lost. Inside the section no ISR can run,
-    // and suspend() opens interrupts itself while waiting for the context
-    // switch (same scheme as OS::channel).
+    // "release mutex + suspend" must be atomic, in two steps:
+    //
+    //  * unlock_isr() instead of unlock(): TMutex::unlock() wakes the next
+    //    mutex waiter AND calls the scheduler, which switches context even
+    //    under the critical section below (its context-switch loop opens
+    //    interrupts deliberately). A preempting higher-priority waiter
+    //    could notify before the current process is in the waiters map,
+    //    and the notification would be lost. unlock_isr() only marks the
+    //    next waiter ready; the switch happens in suspend() below, when
+    //    the state is already consistent.
+    //  * the outer critical section closes the remaining gap against ISRs
+    //    (notify_*_isr() from an interrupt must not observe the window
+    //    between unlock and suspend either).
     TCritSect cs;
 
-    mx.unlock();
+    mx.unlock_isr();
 
     cur_proc_timeout() = timeout;
     suspend(ProcessMap);
