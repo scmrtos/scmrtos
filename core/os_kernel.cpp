@@ -235,6 +235,10 @@ namespace OS
         #if scmRTOS_TARGET_IDLE_HOOK_ENABLE == 1
             idle_process_target_hook();
         #endif
+
+        #if scmRTOS_IDLE_HOOK_ENABLE == 0 && scmRTOS_TARGET_IDLE_HOOK_ENABLE == 0
+            DUMMY_INSTR();      // keep the empty loop from being optimized away
+        #endif
         }
     }
 }
