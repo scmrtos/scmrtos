@@ -196,9 +196,8 @@ using TCritSect = CritSect;
 //     Lock/unlock system timer.
 //
 //
-void LOCK_SYSTEM_TIMER();
-void UNLOCK_SYSTEM_TIMER();
-
+INLINE void LOCK_SYSTEM_TIMER()   { gic_int_disable(PS7IRQ_ID_PTMR); __dsb(); }
+INLINE void UNLOCK_SYSTEM_TIMER() { gic_int_enable(PS7IRQ_ID_PTMR); }
 
 //-----------------------------------------------------------------------------
 //
