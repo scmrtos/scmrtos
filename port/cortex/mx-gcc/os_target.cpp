@@ -254,6 +254,7 @@ extern "C" NORETURN void os_start(stack_item_t *sp)
 #endif
 
     asm volatile (
+        "   .syntax unified                    \n" // force unified syntax
 #if (defined __SOFTFP__)  // code without FPU
         "    LDR     R4, [%[stack], #(4 * 14)] \n" // Load process entry point into R4
         "    ADDS    %[stack], #(4 * 16)       \n" // emulate context restore
