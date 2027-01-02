@@ -10,10 +10,10 @@
 //*
 //*     PURPOSE:   Target Dependent Stuff Header. Declarations And Definitions
 //*
-//*     Version: v5.2.0
+//*     Version: v6.0.0
 //*
 //*
-//*     Copyright (c) 2003-2021, scmRTOS Team
+//*     Copyright (c) 2003-2027, scmRTOS Team
 //*
 //*     Permission is hereby granted, free of charge, to any person
 //*     obtaining  a copy of this software and associated documentation
@@ -36,13 +36,12 @@
 //*
 //*     =================================================================
 //*     Project sources: https://github.com/scmrtos/scmrtos
-//*     Documentation:   https://github.com/scmrtos/scmrtos/wiki/Documentation
-//*     Wiki:            https://github.com/scmrtos/scmrtos/wiki
+//*     Documentation:   https://scmrtos.github.io
 //*     Sample projects: https://github.com/scmrtos/scmrtos-sample-projects
 //*     =================================================================
 //*
 //******************************************************************************
-//*     mspgcc port by Anton B. Gusev aka AHTOXA, Copyright (c) 2008-2021
+//*     mspgcc port by Anton B. Gusev, Copyright (c) 2008-2027
 
 #ifndef scmRTOS_MSP430_H
 #define scmRTOS_MSP430_H

@@ -6,10 +6,10 @@
 //*
 //*     PURPOSE:  Counting semaphore extension.
 //*
-//*     Version: v5.2.0
+//*     Version: v6.0.0
 //*
 //*
-//*     Copyright (c) 2003-2021, scmRTOS Team
+//*     Copyright (c) 2003-2027, scmRTOS Team
 //*
 //*     Permission is hereby granted, free of charge, to any person
 //*     obtaining  a copy of this software and associated documentation
@@ -32,13 +32,12 @@
 //*
 //*     =================================================================
 //*     Project sources: https://github.com/scmrtos/scmrtos
-//*     Documentation:   https://github.com/scmrtos/scmrtos/wiki/Documentation
-//*     Wiki:            https://github.com/scmrtos/scmrtos/wiki
+//*     Documentation:   https://scmrtos.github.io
 //*     Sample projects: https://github.com/scmrtos/scmrtos-sample-projects
 //*     =================================================================
 //*
 //******************************************************************************
-//*     Semaphore extension by Anton B. Gusev, Copyright (c) 2026
+//*     Semaphore extension by Anton B. Gusev, Copyright (c) 2026-2027
 
 #pragma once
 

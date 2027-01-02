@@ -6,10 +6,10 @@
 //*
 //*     PURPOSE:  Process Profiler definitions
 //*
-//*     Version: v5.2.0
+//*     Version: v6.0.0
 //*
 //*
-//*     Copyright (c) 2003-2021, scmRTOS Team
+//*     Copyright (c) 2003-2027, scmRTOS Team
 //*
 //*     Permission is hereby granted, free of charge, to any person
 //*     obtaining  a copy of this software and associated documentation
@@ -32,13 +32,12 @@
 //*
 //*     =================================================================
 //*     Project sources: https://github.com/scmrtos/scmrtos
-//*     Documentation:   https://github.com/scmrtos/scmrtos/wiki/Documentation
-//*     Wiki:            https://github.com/scmrtos/scmrtos/wiki
+//*     Documentation:   https://scmrtos.github.io
 //*     Sample projects: https://github.com/scmrtos/scmrtos-sample-projects
 //*     =================================================================
 //*
 //*****************************************************************************
-//*     Profiler extension by Harry E. Zhurov, Copyright (c) 2012-2021
+//*     Profiler extension by Harry E. Zhurov, Copyright (c) 2012-2027
 
 #ifndef PROFILER_H
 #define PROFILER_H

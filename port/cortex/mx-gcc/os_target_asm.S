@@ -10,10 +10,10 @@
 //*
 //*     PURPOSE:   Target Dependent Low-Level Stuff
 //*
-//*     Version: v5.2.0
+//*     Version: v6.0.0
 //*
 //*
-//*     Copyright (c) 2003-2021, scmRTOS Team
+//*     Copyright (c) 2003-2027, scmRTOS Team
 //*
 //*     Permission is hereby granted, free of charge, to any person
 //*     obtaining  a copy of this software and associated documentation
@@ -36,14 +36,13 @@
 //*
 //*     =================================================================
 //*     Project sources: https://github.com/scmrtos/scmrtos
-//*     Documentation:   https://github.com/scmrtos/scmrtos/wiki/Documentation
-//*     Wiki:            https://github.com/scmrtos/scmrtos/wiki
+//*     Documentation:   https://scmrtos.github.io
 //*     Sample projects: https://github.com/scmrtos/scmrtos-sample-projects
 //*     =================================================================
 //*
 //******************************************************************************
-//*     Cortex-M3/M4(F)/M7(F) GCC port by Anton B. Gusev aka AHTOXA, Copyright (c) 2012-2021
-//*     Cortex-M0 port by Sergey A. Borshch, Copyright (c) 2011-2021
+//*     Cortex-M3/M4(F)/M7(F) GCC port by Anton B. Gusev, Copyright (c) 2012-2027
+//*     Cortex-M0 port by Sergey A. Borshch, Copyright (c) 2011-2027
 //*     Cortex-M7 support based on Cortex-M4(F) port
 
     .syntax unified
